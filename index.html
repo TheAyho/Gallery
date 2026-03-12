@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея нейро-картин</title>
+    <link rel="stylesheet" href="./fonts/fonts.css">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            list-style: none;
+            margin: 0;
+            padding: 24px;
+            justify-content: center;
+        }
+
+        .gallery__item {
+            position: relative;
+            width: calc(33.333% - 16px);
+            min-width: 220px;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery__item:hover .image {
+            transform: scale(1.04);
+        }
+
+        .gallery__item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0);
+            transition: background 0.35s ease;
+            border-radius: 8px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .gallery__item:hover::before {
+            background: rgba(0, 0, 0, 0.52);
+        }
+
+        .gallery__caption {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            inset: 0;
+            bottom: 44px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #fff;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 35px;
+            letter-spacing: 0.05em;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: 3;
+            pointer-events: none;
+            padding: 0 12px;
+        }
+
+        .gallery__item:hover .gallery__caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery__actions {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            display: flex;
+            gap: 10px;
+            z-index: 4;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.2);
+            opacity: 0.9;
+        }
+
+        .action-btn img {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header__overlay">
+            <div class="header__link">
+                <a href="#gallery" class="header__anchor">Галерея</a>
+            </div>
+            <h1 class="header__title">Выставка нейро-картин</h1>
+        </div>
+    </div>
+
+    <div class="content">
+        <ul class="gallery" id="gallery">
+
+            <li class="gallery__item">
+                <img src="./images/1.png" class="image" alt="Нейро-картина 1">
+                <span class="gallery__caption">Самуправляемый паровоз, 330 г. до н.э.</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/2.png" class="image" alt="Нейро-картина 2">
+                <span class="gallery__caption">Девушка с цветами</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/3.png" class="image" alt="Нейро-картина 3">
+                <span class="gallery__caption">Повелитель времени</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/4.png" class="image" alt="Нейро-картина 4">
+                <span class="gallery__caption">Отец повелителя времени</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/5.png" class="image" alt="Нейро-картина 5">
+                <span class="gallery__caption">Настя, Алхимик, 96 лет</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/6.png" class="image" alt="Нейро-картина 6">
+                <span class="gallery__caption">Циклопы и стены</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/7.png" class="image" alt="Нейро-картина 7">
+                <span class="gallery__caption">Малтай</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/8.png" class="image" alt="Нейро-картина 8">
+                <span class="gallery__caption">Великая циклопская революция</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/9.png" class="image" alt="Нейро-картина 9">
+                <span class="gallery__caption">Просто женщина</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/10.png" class="image" alt="Нейро-картина 10">
+                <span class="gallery__caption">Первый испытатель джетпака</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/11.png" class="image" alt="Нейро-картина 11">
+                <span class="gallery__caption">Леонард</span>
+                <div class="gallery__actions">
+                    <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+            <li class="gallery__item">
+                <img src="./images/12.png" class="image" alt="Нейро-картина 12">
+                <span class="gallery__caption">Средневековье</span>
+                <div class="gallery__actions">
+                   <button class="action-btn action-btn--like" title="Лайк" aria-label="Лайк" data-default="Like.svg" data-active="Like_active.svg">
+                        <img src="Like.svg" width="30" height="23" alt="Лайк">
+                    </button>
+                    <button class="action-btn action-btn--fav" title="В избранное" aria-label="В избранное" data-default="Choosen.svg" data-active="Choosen_active.svg">
+                        <img src="Choosen.svg" width="23" height="25" alt="В избранное">
+                    </button>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+
+    <div class="footer">
+        <div class="footer__overlay">
+            <p class="footer__text">Сделано руками Ксении</p>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const img = btn.querySelector('img');
+                const isActive = btn.classList.toggle('active');
+                img.src = isActive ? btn.dataset.active : btn.dataset.default;
+            });
+        });
+    </script>
+</body>
+
+</html>
